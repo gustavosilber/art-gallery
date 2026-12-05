@@ -1125,6 +1125,76 @@ img {
   font-size: 0.98rem;
 }
 
+.lines__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem 0.85rem 0.5rem;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem 0.45rem;
+  align-content: start;
+}
+
+.lines--mobile {
+  gap: 0.4rem;
+  padding:
+    4.25rem
+    0
+    2.75rem;
+  overflow: hidden;
+}
+
+.lines--mobile .lines__intro {
+  padding-inline: 1rem;
+  flex: 0 0 auto;
+}
+
+.lines--mobile .lines__title {
+  font-size: clamp(1.35rem, 6.5vw, 1.75rem);
+}
+
+.lines--mobile .lines__subtitle {
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+}
+
+.lines--mobile .lines__print {
+  width: 100%;
+  margin-top: 0;
+  transform: none;
+  filter: grayscale(0.12) contrast(0.95) saturate(0.88) brightness(1.01);
+}
+
+.lines--mobile .lines__mat {
+  padding: 0.22rem 0.22rem 0.42rem;
+}
+
+.lines--mobile .lines__image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.lines--mobile .lines__caption {
+  position: static;
+  opacity: 1;
+  margin-top: 0.2rem;
+  padding: 0 0.05rem;
+  background: none;
+  color: var(--ink-muted);
+}
+
+.lines--mobile .lines__student {
+  font-size: 0.58rem;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 @media (max-width: 720px) {
   :root {
     --slide-h: min(62vh, 28rem);
@@ -1132,79 +1202,6 @@ img {
     --gap-portrait: 0.45rem;
     --gap-landscape: 1.25rem;
   }
-
-  .lines {
-    gap: 0.35rem;
-    padding:
-      4.25rem
-      0
-      0.65rem;
-  }
-
-  .lines__intro {
-    padding-inline: 1rem;
-  }
-
-  .lines__kicker {
-    margin-bottom: 0.2rem;
-    font-size: 0.62rem;
-  }
-
-  .lines__title {
-    font-size: clamp(1.35rem, 6.5vw, 1.75rem);
-  }
-
-  .lines__subtitle {
-    margin-top: 0.25rem;
-    font-size: 0.82rem;
-  }
-
-  .lines__yard {
-    gap: 0.75rem;
-    padding: 0.25rem 0 0.5rem;
-    align-content: center;
-  }
-
-  .lines__row {
-    padding-top: 0.4rem;
-  }
-
-  .lines__wire {
-    top: 0.55rem;
-  }
-
-  .lines__prints {
-    gap: 0.45rem;
-    padding: 0 0.85rem;
-  }
-
-  .lines__print--landscape {
-    width: clamp(5.8rem, 28vw, 7.5rem);
-  }
-
-  .lines__print--portrait {
-    width: clamp(4.6rem, 22vw, 6rem);
-  }
-
-  .lines__mat {
-    padding: 0.28rem 0.28rem 0.5rem;
-  }
-
-  .lines__caption {
-    opacity: 1;
-    left: 0.28rem;
-    right: 0.28rem;
-    bottom: 0.5rem;
-  }
-
-  .lines__student {
-    font-size: 0.62rem;
-  }
-
-  .lines__work {
-    font-size: 0.55rem;
-  }
-
 
   .carousel__arrow {
     width: 2.25rem;
@@ -1214,6 +1211,13 @@ img {
   .carousel__arrow svg {
     width: 0.95rem;
     height: 1.9rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .lines__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem 0.35rem;
   }
 }
 
