@@ -3,15 +3,16 @@ import { displayPhoto } from '../content/displayPhotos'
 import type { Workshop } from '../content/types'
 import { lineRows, sortedWorks } from '../content/walk'
 import { useGalleryNav } from '../hooks/useGalleryNav'
+import { SiteNav, type SiteSection } from './SiteNav'
 
 type Mode = 'lines' | 'carousel'
 
 type Props = {
   workshop: Workshop
-  onExit: () => void
+  onNavigate: (section: SiteSection) => void
 }
 
-export function Gallery({ workshop, onExit }: Props) {
+export function Gallery({ workshop, onNavigate }: Props) {
   const works = sortedWorks(workshop)
   const rows = lineRows(works, 3)
 
@@ -187,18 +188,27 @@ export function Gallery({ workshop, onExit }: Props) {
         .join(' ')}
       onMouseMove={() => mode === 'carousel' && setUiVisible(true)}
     >
-      <header className="gallery__chrome gallery__chrome--top">
-        <button type="button" className="ghost" onClick={onExit}>
-          Inicio
-        </button>
-        {mode === 'carousel' ? (
-          <button type="button" className="ghost" onClick={backToLines}>
-            Muro
-          </button>
-        ) : (
-          <span className="gallery__top-label">{workshop.year}</span>
-        )}
-      </header>
+      <div className="gallery__chrome gallery__chrome--top">
+        <SiteNav
+          current="gallery"
+          onNavigate={(section) => {
+            if (section === 'gallery' && mode === 'carousel') {
+              backToLines()
+              return
+            }
+            onNavigate(section)
+          }}
+          trailing={
+            mode === 'carousel' ? (
+              <button type="button" className="ghost" onClick={backToLines}>
+                Muro
+              </button>
+            ) : (
+              <span className="gallery__top-label">{workshop.year}</span>
+            )
+          }
+        />
+      </div>
 
       {mode === 'lines' ? (
         <div className="lines">

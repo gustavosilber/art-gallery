@@ -2,26 +2,30 @@ import { useState } from 'react'
 import { Gallery } from './components/Gallery'
 import { Guestbook } from './components/Guestbook'
 import { Intro } from './components/Intro'
+import type { SiteSection } from './components/SiteNav'
 import { workshop } from './content/workshop'
 
-type View = 'intro' | 'gallery' | 'guestbook'
-
 export default function App() {
-  const [view, setView] = useState<View>('intro')
+  const [view, setView] = useState<SiteSection>('home')
+
+  const contentSection =
+    view === 'home' || view === 'exhibition' || view === 'course' || view === 'teacher'
+      ? view
+      : null
 
   return (
     <main className="app">
-      {view === 'intro' ? (
+      {contentSection ? (
         <Intro
           workshop={workshop}
           workCount={workshop.works.length}
-          onEnter={() => setView('gallery')}
-          onGuestbook={() => setView('guestbook')}
+          section={contentSection}
+          onNavigate={setView}
         />
       ) : view === 'guestbook' ? (
-        <Guestbook onBack={() => setView('intro')} />
+        <Guestbook onNavigate={setView} />
       ) : (
-        <Gallery workshop={workshop} onExit={() => setView('intro')} />
+        <Gallery workshop={workshop} onNavigate={setView} />
       )}
     </main>
   )

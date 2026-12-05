@@ -1,9 +1,10 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { addGuestbookEntry, loadGuestbook } from '../lib/guestbookStore'
 import type { GuestbookEntry } from '../content/types'
+import { SiteNav, type SiteSection } from './SiteNav'
 
 type Props = {
-  onBack: () => void
+  onNavigate: (section: SiteSection) => void
 }
 
 function formatDate(value: string) {
@@ -18,7 +19,7 @@ function formatDate(value: string) {
   }
 }
 
-export function Guestbook({ onBack }: Props) {
+export function Guestbook({ onNavigate }: Props) {
   const [entries, setEntries] = useState<GuestbookEntry[]>(() => loadGuestbook())
   const [name, setName] = useState('')
   const [message, setMessage] = useState('')
@@ -56,12 +57,11 @@ export function Guestbook({ onBack }: Props) {
 
   return (
     <section className="guestbook" aria-label="Libro de visitas">
-      <header className="guestbook__top">
-        <button type="button" className="ghost" onClick={onBack}>
-          Inicio
-        </button>
-        <p className="guestbook__count">{countLabel}</p>
-      </header>
+      <SiteNav
+        current="guestbook"
+        onNavigate={onNavigate}
+        trailing={<p className="guestbook__count">{countLabel}</p>}
+      />
 
       <div className="guestbook__frame">
         <p className="guestbook__kicker">Libro de visitas</p>
@@ -118,7 +118,7 @@ export function Guestbook({ onBack }: Props) {
         </ul>
       </div>
 
-      <p className="site-credit">
+      <p className="site-credit site-credit--flow">
         diseño y desarrollo <span className="site-credit__brand">+Silber</span>
         <span className="site-credit__sep">|</span>
         Gustavo Silber
