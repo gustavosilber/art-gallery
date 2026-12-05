@@ -542,6 +542,7 @@ img {
   align-items: flex-end;
   opacity: 0;
   transform: translateY(8px);
+  padding-bottom: 2.85rem;
   transition:
     opacity 0.45s var(--ease),
     transform 0.45s var(--ease);
@@ -571,6 +572,26 @@ img {
   margin: 0.35rem 0 0;
   color: var(--ink-muted);
   font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 720px) {
+  .gallery__chrome--bottom {
+    padding-bottom: 3.1rem;
+  }
+
+  .gallery__caption {
+    max-width: min(28rem, 78vw);
+  }
+
+  .gallery__student {
+    font-size: clamp(1.1rem, 5.5vw, 1.45rem);
+  }
+
+  .gallery__work-title {
+    margin-top: 0.25rem;
+    font-size: 0.88rem;
+  }
 }
 
 .gallery__progress {
