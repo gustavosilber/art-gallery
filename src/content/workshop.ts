@@ -138,12 +138,34 @@ const works: Work[] = [
 ]
 
 export const workshop: Workshop = {
-  title: 'Taller de Fotografía',
-  subtitle: 'Apuntes de lo cercano',
+  title: 'Esencia Merlo',
+  subtitle: 'Una mirada sobre nuestra identidad',
+  kind: 'Exposición fotográfica colectiva',
   year: 2026,
-  teacher: 'Gimena Yahari',
-  teacherRole: 'Fotógrafa',
+  period: 'Agosto – noviembre de 2026',
+  place: 'Villa de Merlo, San Luis',
+  venue: 'Museo Palmira Scrosoppi, Villa de Merlo, San Luis',
+  endorsement: 'Municipalidad de la Villa de Merlo',
+  courseTitle: 'Curso de Fotografía Básica e Integral',
   concept:
-    'Dieciséis miradas sobre lo cercano: paisajes, detalles y encuentros del camino. Esta muestra digital acompaña la exposición impresa del taller.',
+    'Un recorrido visual por la identidad de Merlo a través de las miradas de quienes cursaron Fotografía Básica e Integral.',
+  presentation: [
+    'Esencia Merlo es una exposición fotográfica colectiva que reúne los trabajos finales de los estudiantes del Curso de Fotografía Básica e Integral, desarrollado entre agosto y noviembre de 2026 en Villa de Merlo, San Luis.',
+    'La propuesta invita a descubrir Villa de Merlo a través de las distintas miradas de quienes participaron del curso. No se trata únicamente de fotografiar sus paisajes, sino de reconocer y retratar todo aquello que forma parte de su identidad: su naturaleza, sus habitantes, sus animales, sus calles, sus construcciones, sus escenas cotidianas y esos pequeños detalles que hacen de este lugar un sitio único.',
+    'Cada fotografía es una interpretación personal, una manera de observar, registrar y contar qué representa Merlo para quien la fotografía.',
+    'La muestra reúne diferentes formas de mirar un mismo lugar y propone un recorrido visual por la identidad de nuestra comunidad.',
+  ],
+  course: [
+    'El Curso de Fotografía Básica e Integral es una propuesta de formación fotográfica coordinada por Gimena Yahari, fotógrafa y formadora, desarrollada durante el segundo cuatrimestre de 2026 en Villa de Merlo, San Luis.',
+    'El objetivo del curso fue brindar herramientas técnicas y expresivas para que cada participante pudiera desarrollar su propia posibilidad fotográfica, desde el manejo de la cámara y los fundamentos de la fotografía hasta la composición, el lenguaje visual, el retrato, el paisaje y la edición digital.',
+    'A través de clases teóricas, ejercicios prácticos y salidas fotográficas, las y los estudiantes incorporaron conocimientos y construyeron una mirada personal sobre su entorno.',
+    'La propuesta culmina con Esencia Merlo, una exposición colectiva que reúne una selección de sus producciones fotográficas finales.',
+  ],
+  teacher: 'Gimena Yahari',
+  teacherRole: 'Fotógrafa y formadora',
+  teacherBio:
+    'Desarrollo propuestas de formación fotográfica, sesiones en exteriores y proyectos de fotografía autoral en Villa de Merlo, San Luis.',
+  teacherInstagram: 'gimenayahari',
+  teacherWhatsapp: '2665258889',
   works,
 }

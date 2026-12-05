@@ -202,7 +202,7 @@ export function Gallery({ workshop, onExit }: Props) {
       {mode === 'lines' ? (
         <div className="lines">
           <div className="lines__intro">
-            <p className="lines__kicker">Muestra</p>
+            <p className="lines__kicker">{workshop.kind ?? 'Muestra'}</p>
             <h2 className="lines__title">{workshop.title}</h2>
             {workshop.subtitle ? (
               <p className="lines__subtitle">{workshop.subtitle}</p>

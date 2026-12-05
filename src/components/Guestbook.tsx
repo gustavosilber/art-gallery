@@ -67,7 +67,7 @@ export function Guestbook({ onBack }: Props) {
         <p className="guestbook__kicker">Libro de visitas</p>
         <h1 className="guestbook__title">Dejá tu huella</h1>
         <p className="guestbook__lead">
-          Un lugar para saludar, contar qué te llegó de la muestra o simplemente firmar.
+          Dejá un saludo o contá qué te llegó de Esencia Merlo.
         </p>
 
         <form className="guestbook__form" onSubmit={onSubmit}>
