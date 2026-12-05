@@ -33,6 +33,13 @@ export function Intro({ workshop, workCount, section, onNavigate }: Props) {
             <button type="button" className="btn" onClick={() => onNavigate('gallery')}>
               Ver la muestra
             </button>
+            <button
+              type="button"
+              className="btn btn--ghost"
+              onClick={() => onNavigate('guestbook')}
+            >
+              Libro de visitas
+            </button>
             <p className="intro__meta">{workCount} obras</p>
           </div>
         </div>
