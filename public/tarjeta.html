@@ -17,8 +17,9 @@
         --faint: rgba(20, 20, 20, 0.42);
         --accent: #5f6b3d;
         --line: rgba(20, 20, 20, 0.14);
-        --card-w: 92mm;
-        --card-h: 88mm;
+        --cut: rgba(20, 20, 20, 0.18);
+        --card-w: 105mm;
+        --card-h: 99mm;
       }
 
       * {
@@ -71,35 +72,46 @@
 
       .sheet {
         width: 210mm;
-        min-height: 297mm;
+        height: 297mm;
         margin: 1.25rem auto 2rem;
-        padding: 10mm 12mm;
+        padding: 0;
         background: #fff;
         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
       }
 
       .grid {
         display: grid;
         grid-template-columns: repeat(2, var(--card-w));
         grid-template-rows: repeat(3, var(--card-h));
-        gap: 5.5mm 6mm;
-        justify-content: center;
-        align-content: center;
+        gap: 0;
+        width: 210mm;
+        height: 297mm;
       }
 
       .card {
         position: relative;
         width: var(--card-w);
         height: var(--card-h);
-        padding: 6.5mm 6mm 5.5mm;
-        border: 0.3mm solid var(--line);
+        padding: 7.5mm 7mm 6.5mm;
+        border: 0;
+        border-right: 0.25mm solid var(--cut);
+        border-bottom: 0.25mm solid var(--cut);
         background:
           radial-gradient(ellipse 70% 80% at 0% 0%, rgba(95, 107, 61, 0.08), transparent 55%),
           #fff;
         overflow: hidden;
         display: grid;
-        grid-template-columns: 1fr 26mm;
-        gap: 4.5mm;
+        grid-template-columns: 1fr 28mm;
+        gap: 5mm;
+      }
+
+      .card:nth-child(2n) {
+        border-right: 0;
+      }
+
+      .card:nth-child(n + 5) {
+        border-bottom: 0;
       }
 
       .card__copy {
@@ -112,44 +124,44 @@
         margin: 0;
         font-family: 'Fraunces', 'Times New Roman', serif;
         font-weight: 400;
-        font-size: 7.2mm;
+        font-size: 8mm;
         line-height: 0.95;
         letter-spacing: -0.02em;
       }
 
       .card__subtitle {
-        margin: 2mm 0 0;
-        font-size: 3.2mm;
+        margin: 2.2mm 0 0;
+        font-size: 3.5mm;
         line-height: 1.25;
         color: var(--muted);
       }
 
       .card__kind {
-        margin: 3mm 0 0;
-        font-size: 2.5mm;
+        margin: 3.4mm 0 0;
+        font-size: 2.7mm;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         color: var(--accent);
       }
 
       .card__course {
-        margin: 1.4mm 0 0;
-        font-size: 2.9mm;
+        margin: 1.6mm 0 0;
+        font-size: 3.2mm;
         line-height: 1.25;
         color: var(--ink);
       }
 
       .card__concept {
-        margin: 3.2mm 0 0;
-        font-size: 2.85mm;
+        margin: 3.6mm 0 0;
+        font-size: 3.1mm;
         line-height: 1.4;
         color: var(--muted);
       }
 
       .card__teacher {
         margin-top: auto;
-        padding-top: 3mm;
-        font-size: 2.9mm;
+        padding-top: 3.5mm;
+        font-size: 3.1mm;
         line-height: 1.3;
         color: var(--ink);
       }
@@ -168,13 +180,13 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 1.8mm;
-        width: 26mm;
+        gap: 2mm;
+        width: 28mm;
       }
 
       .card__qr {
-        width: 24mm;
-        height: 24mm;
+        width: 26mm;
+        height: 26mm;
         display: grid;
         place-items: center;
       }
@@ -189,7 +201,7 @@
         margin: 0;
         width: 100%;
         text-align: center;
-        font-size: 2.1mm;
+        font-size: 2.3mm;
         line-height: 1.2;
         letter-spacing: 0.06em;
         text-transform: uppercase;
@@ -207,10 +219,10 @@
 
         .sheet {
           margin: 0;
-          padding: 10mm 12mm;
+          padding: 0;
           box-shadow: none;
-          width: auto;
-          min-height: auto;
+          width: 210mm;
+          height: 297mm;
         }
 
         .card {
@@ -227,7 +239,7 @@
   </head>
   <body>
     <div class="toolbar">
-      <p>Tarjetas 92 × 88 mm · 6 por hoja A4 · QR a art-gallery-mu-six.vercel.app</p>
+      <p>Tarjetas 105 × 99 mm · 6 por hoja A4 · líneas grises = corte · QR a art-gallery-mu-six.vercel.app</p>
       <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
     </div>
 
