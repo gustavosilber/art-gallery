@@ -52,10 +52,6 @@ export function SiteNav({ current, onNavigate, trailing }: Props) {
     }
   }, [open])
 
-  useEffect(() => {
-    setOpen(false)
-  }, [current])
-
   const go = (section: SiteSection) => {
     setOpen(false)
     onNavigate(section)
