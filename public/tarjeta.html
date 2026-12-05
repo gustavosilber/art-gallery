@@ -14,11 +14,11 @@
       :root {
         --ink: #141414;
         --muted: rgba(20, 20, 20, 0.62);
-        --faint: rgba(20, 20, 20, 0.4);
+        --faint: rgba(20, 20, 20, 0.42);
         --accent: #5f6b3d;
         --line: rgba(20, 20, 20, 0.14);
-        --card-w: 90mm;
-        --card-h: 50mm;
+        --card-w: 92mm;
+        --card-h: 88mm;
       }
 
       * {
@@ -73,7 +73,7 @@
         width: 210mm;
         min-height: 297mm;
         margin: 1.25rem auto 2rem;
-        padding: 8mm 10mm;
+        padding: 10mm 12mm;
         background: #fff;
         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
       }
@@ -81,23 +81,25 @@
       .grid {
         display: grid;
         grid-template-columns: repeat(2, var(--card-w));
-        gap: 6mm 8mm;
+        grid-template-rows: repeat(3, var(--card-h));
+        gap: 5.5mm 6mm;
         justify-content: center;
+        align-content: center;
       }
 
       .card {
         position: relative;
         width: var(--card-w);
         height: var(--card-h);
-        padding: 4.2mm 4mm 3.6mm;
+        padding: 6.5mm 6mm 5.5mm;
         border: 0.3mm solid var(--line);
         background:
           radial-gradient(ellipse 70% 80% at 0% 0%, rgba(95, 107, 61, 0.08), transparent 55%),
           #fff;
         overflow: hidden;
         display: grid;
-        grid-template-columns: 1fr 18.5mm;
-        gap: 3mm;
+        grid-template-columns: 1fr 26mm;
+        gap: 4.5mm;
       }
 
       .card__copy {
@@ -110,38 +112,45 @@
         margin: 0;
         font-family: 'Fraunces', 'Times New Roman', serif;
         font-weight: 400;
-        font-size: 5.1mm;
+        font-size: 7.2mm;
         line-height: 0.95;
         letter-spacing: -0.02em;
       }
 
       .card__subtitle {
-        margin: 1.1mm 0 0;
-        font-size: 2.35mm;
+        margin: 2mm 0 0;
+        font-size: 3.2mm;
         line-height: 1.25;
         color: var(--muted);
       }
 
       .card__kind {
-        margin: 1.6mm 0 0;
-        font-size: 2mm;
-        letter-spacing: 0.14em;
+        margin: 3mm 0 0;
+        font-size: 2.5mm;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
         color: var(--accent);
       }
 
+      .card__course {
+        margin: 1.4mm 0 0;
+        font-size: 2.9mm;
+        line-height: 1.25;
+        color: var(--ink);
+      }
+
       .card__concept {
-        margin: 1.8mm 0 0;
-        font-size: 2.15mm;
-        line-height: 1.35;
+        margin: 3.2mm 0 0;
+        font-size: 2.85mm;
+        line-height: 1.4;
         color: var(--muted);
       }
 
       .card__teacher {
         margin-top: auto;
-        padding-top: 1.6mm;
-        font-size: 2.2mm;
-        line-height: 1.25;
+        padding-top: 3mm;
+        font-size: 2.9mm;
+        line-height: 1.3;
         color: var(--ink);
       }
 
@@ -153,11 +162,19 @@
         color: var(--faint);
       }
 
-      .card__qr {
+      .card__qr-wrap {
         align-self: end;
         justify-self: end;
-        width: 18.5mm;
-        height: 18.5mm;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.8mm;
+        width: 26mm;
+      }
+
+      .card__qr {
+        width: 24mm;
+        height: 24mm;
         display: grid;
         place-items: center;
       }
@@ -169,16 +186,14 @@
       }
 
       .card__qr-label {
-        position: absolute;
-        right: 4mm;
-        bottom: 3.4mm;
-        font-size: 1.7mm;
-        letter-spacing: 0.08em;
+        margin: 0;
+        width: 100%;
+        text-align: center;
+        font-size: 2.1mm;
+        line-height: 1.2;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: var(--faint);
-        writing-mode: vertical-rl;
-        transform: rotate(180deg);
-        display: none;
+        color: var(--ink);
       }
 
       @media print {
@@ -192,7 +207,7 @@
 
         .sheet {
           margin: 0;
-          padding: 8mm 10mm;
+          padding: 10mm 12mm;
           box-shadow: none;
           width: auto;
           min-height: auto;
@@ -212,7 +227,7 @@
   </head>
   <body>
     <div class="toolbar">
-      <p>Tarjetas 90 × 50 mm · 10 por hoja A4 · QR a art-gallery-mu-six.vercel.app</p>
+      <p>Tarjetas 92 × 88 mm · 6 por hoja A4 · QR a art-gallery-mu-six.vercel.app</p>
       <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
     </div>
 
@@ -226,6 +241,7 @@
           <h1 class="card__title">Esencia Merlo</h1>
           <p class="card__subtitle">Una mirada sobre nuestra identidad</p>
           <p class="card__kind">Exposición fotográfica colectiva</p>
+          <p class="card__course">Curso de Fotografía Básica e Integral</p>
           <p class="card__concept">
             Un recorrido visual por la identidad de Merlo a través de las miradas de
             quienes cursaron Fotografía Básica e Integral.
@@ -235,13 +251,16 @@
             <span> · Fotógrafa y formadora</span>
           </p>
         </div>
-        <div class="card__qr">
-          <img
-            src="./qr-esencia-merlo.svg"
-            width="120"
-            height="120"
-            alt="Código QR a la galería virtual Esencia Merlo"
-          />
+        <div class="card__qr-wrap">
+          <div class="card__qr">
+            <img
+              src="./qr-esencia-merlo.svg"
+              width="160"
+              height="160"
+              alt="Código QR a la exhibición digital Esencia Merlo"
+            />
+          </div>
+          <p class="card__qr-label">Exhibición digital</p>
         </div>
       </article>
     </template>
@@ -249,7 +268,7 @@
     <script>
       const grid = document.getElementById('grid')
       const template = document.getElementById('card-template')
-      for (let i = 0; i < 10; i += 1) {
+      for (let i = 0; i < 6; i += 1) {
         grid.appendChild(template.content.cloneNode(true))
       }
     </script>
