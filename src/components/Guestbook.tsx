@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { addGuestbookEntry, loadGuestbook } from '../lib/guestbookStore'
 import type { GuestbookEntry } from '../content/types'
 import { SiteNav, type SiteSection } from './SiteNav'
@@ -20,17 +20,37 @@ function formatDate(value: string) {
 }
 
 export function Guestbook({ onNavigate }: Props) {
-  const [entries, setEntries] = useState<GuestbookEntry[]>(() => loadGuestbook())
+  const [entries, setEntries] = useState<GuestbookEntry[]>([])
   const [name, setName] = useState('')
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+    ;(async () => {
+      try {
+        const next = await loadGuestbook()
+        if (!cancelled) setEntries(next)
+      } catch {
+        if (!cancelled) setError('No se pudieron cargar los mensajes.')
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   const countLabel = useMemo(() => {
+    if (loading) return 'Cargando…'
     const n = entries.length
     return n === 1 ? '1 mensaje' : `${n} mensajes`
-  }, [entries.length])
+  }, [entries.length, loading])
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const nextName = name.trim()
     const nextMessage = message.trim()
@@ -48,11 +68,21 @@ export function Guestbook({ onNavigate }: Props) {
       return
     }
 
-    const entry = addGuestbookEntry({ name: nextName, message: nextMessage })
-    setEntries((current) => [entry, ...current])
-    setName('')
-    setMessage('')
+    setSaving(true)
     setError('')
+    try {
+      const { entries: nextEntries } = await addGuestbookEntry({
+        name: nextName,
+        message: nextMessage,
+      })
+      setEntries(nextEntries)
+      setName('')
+      setMessage('')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'No se pudo guardar el mensaje.')
+    } finally {
+      setSaving(false)
+    }
   }
 
   return (
@@ -79,6 +109,7 @@ export function Guestbook({ onNavigate }: Props) {
               autoComplete="nickname"
               maxLength={60}
               value={name}
+              disabled={saving}
               onChange={(event) => setName(event.target.value)}
             />
           </label>
@@ -91,13 +122,14 @@ export function Guestbook({ onNavigate }: Props) {
               rows={4}
               maxLength={420}
               value={message}
+              disabled={saving}
               onChange={(event) => setMessage(event.target.value)}
             />
           </label>
 
           <div className="guestbook__form-foot">
-            <button type="submit" className="btn">
-              Firmar
+            <button type="submit" className="btn" disabled={saving || loading}>
+              {saving ? 'Guardando…' : 'Firmar'}
             </button>
             {error ? <p className="guestbook__error">{error}</p> : null}
           </div>
@@ -117,7 +149,6 @@ export function Guestbook({ onNavigate }: Props) {
           ))}
         </ul>
       </div>
-
     </section>
   )
 }
