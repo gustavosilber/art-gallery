@@ -14,13 +14,26 @@ type Props = {
 
 export function Gallery({ workshop, onNavigate }: Props) {
   const works = sortedWorks(workshop)
-  const rows = lineRows(works, 3)
+  const [rowCount, setRowCount] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 720px)').matches
+      ? 2
+      : 3,
+  )
+  const rows = lineRows(works, rowCount)
 
   const [mode, setMode] = useState<Mode>('lines')
   const [workIndex, setWorkIndex] = useState(0)
   const [uiVisible, setUiVisible] = useState(true)
   const [zooming, setZooming] = useState(false)
   const [trackX, setTrackX] = useState(0)
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 720px)')
+    const sync = () => setRowCount(media.matches ? 2 : 3)
+    sync()
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
 
   const trackRef = useRef<HTMLDivElement>(null)
   const yardRef = useRef<HTMLDivElement>(null)
@@ -75,20 +88,27 @@ export function Gallery({ workshop, onNavigate }: Props) {
       applyX(clamp(wallXRef.current, wallRange.current))
     }
 
-    const onMove = (event: MouseEvent) => {
+    const aimAt = (clientX: number) => {
       const range = wallRange.current
       if (range <= 0) return
       // 0 al centro, -1 borde izq, +1 borde der
-      const ratio = (event.clientX / window.innerWidth) * 2 - 1
+      const ratio = (clientX / window.innerWidth) * 2 - 1
       // Mirás a la izquierda → el muro corre a la derecha (simétrico)
       targetWallX.current = clamp(-ratio * range, range)
       startTick()
+    }
+
+    const onMove = (event: MouseEvent) => aimAt(event.clientX)
+    const onTouch = (event: TouchEvent) => {
+      if (event.touches.length !== 1) return
+      aimAt(event.touches[0].clientX)
     }
 
     targetWallX.current = 0
     applyX(0)
     const measureId = window.setTimeout(refreshRange, 80)
     window.addEventListener('mousemove', onMove)
+    window.addEventListener('touchmove', onTouch, { passive: true })
     window.addEventListener('resize', refreshRange)
 
     const images = [...yard.querySelectorAll('img')]
@@ -99,12 +119,13 @@ export function Gallery({ workshop, onNavigate }: Props) {
     return () => {
       window.clearTimeout(measureId)
       window.removeEventListener('mousemove', onMove)
+      window.removeEventListener('touchmove', onTouch)
       window.removeEventListener('resize', refreshRange)
       images.forEach((image) => image.removeEventListener('load', refreshRange))
       if (wallRaf.current != null) window.cancelAnimationFrame(wallRaf.current)
       wallRaf.current = null
     }
-  }, [mode])
+  }, [mode, rowCount, works.length])
 
   const centerActiveSlide = () => {
     const track = trackRef.current
