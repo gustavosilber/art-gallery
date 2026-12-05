@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Gallery } from './components/Gallery'
 import { Guestbook } from './components/Guestbook'
 import { Intro } from './components/Intro'
+import { SiteCredit } from './components/SiteCredit'
 import type { SiteSection } from './components/SiteNav'
 import { workshop } from './content/workshop'
 
@@ -27,6 +28,7 @@ export default function App() {
       ) : (
         <Gallery workshop={workshop} onNavigate={setView} />
       )}
+      <SiteCredit />
     </main>
   )
 }

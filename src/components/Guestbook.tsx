@@ -118,11 +118,6 @@ export function Guestbook({ onNavigate }: Props) {
         </ul>
       </div>
 
-      <p className="site-credit site-credit--flow">
-        diseño y desarrollo <span className="site-credit__brand">+Silber</span>
-        <span className="site-credit__sep">|</span>
-        Gustavo Silber
-      </p>
     </section>
   )
 }

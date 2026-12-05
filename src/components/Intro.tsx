@@ -12,7 +12,12 @@ export function Intro({ workshop, workCount, section, onNavigate }: Props) {
   const placeLine = [workshop.period, workshop.place].filter(Boolean).join(' · ')
 
   return (
-    <section className="intro" aria-label="Esencia Merlo">
+    <section
+      className={['intro', section === 'home' ? 'intro--home' : 'intro--page']
+        .filter(Boolean)
+        .join(' ')}
+      aria-label="Esencia Merlo"
+    >
       <SiteNav current={section} onNavigate={onNavigate} />
 
       {section === 'home' ? (
@@ -126,11 +131,6 @@ export function Intro({ workshop, workCount, section, onNavigate }: Props) {
         </div>
       ) : null}
 
-      <p className="site-credit site-credit--flow">
-        diseño y desarrollo <span className="site-credit__brand">+Silber</span>
-        <span className="site-credit__sep">|</span>
-        Gustavo Silber
-      </p>
     </section>
   )
 }

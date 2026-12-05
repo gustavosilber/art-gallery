@@ -286,11 +286,6 @@ export function Gallery({ workshop, onNavigate }: Props) {
             </div>
           </div>
 
-          <p className="site-credit site-credit--gallery">
-            diseño y desarrollo <span className="site-credit__brand">+Silber</span>
-            <span className="site-credit__sep">|</span>
-            Gustavo Silber
-          </p>
         </div>
       ) : (
         <div className="carousel" aria-live="polite">
