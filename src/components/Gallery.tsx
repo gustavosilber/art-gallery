@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { displayPhoto } from '../content/displayPhotos'
+import { displayPhoto, thumbPhoto } from '../content/displayPhotos'
 import type { Workshop } from '../content/types'
 import { lineRows, sortedWorks } from '../content/walk'
 import { useGalleryNav } from '../hooks/useGalleryNav'
@@ -14,12 +14,10 @@ type Props = {
 
 export function Gallery({ workshop, onNavigate }: Props) {
   const works = sortedWorks(workshop)
-  const [rowCount, setRowCount] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(max-width: 720px)').matches
-      ? 2
-      : 3,
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 720px)').matches,
   )
-  const rows = lineRows(works, rowCount)
+  const rows = lineRows(works, 3)
 
   const [mode, setMode] = useState<Mode>('lines')
   const [workIndex, setWorkIndex] = useState(0)
@@ -29,7 +27,7 @@ export function Gallery({ workshop, onNavigate }: Props) {
 
   useEffect(() => {
     const media = window.matchMedia('(max-width: 720px)')
-    const sync = () => setRowCount(media.matches ? 2 : 3)
+    const sync = () => setIsMobile(media.matches)
     sync()
     media.addEventListener('change', sync)
     return () => media.removeEventListener('change', sync)
@@ -44,7 +42,7 @@ export function Gallery({ workshop, onNavigate }: Props) {
   const current = works[workIndex]
 
   useEffect(() => {
-    if (mode !== 'lines') return
+    if (mode !== 'lines' || isMobile) return
 
     const yard = yardRef.current
     if (!yard) return
@@ -88,27 +86,18 @@ export function Gallery({ workshop, onNavigate }: Props) {
       applyX(clamp(wallXRef.current, wallRange.current))
     }
 
-    const aimAt = (clientX: number) => {
+    const onMove = (event: MouseEvent) => {
       const range = wallRange.current
       if (range <= 0) return
-      // 0 al centro, -1 borde izq, +1 borde der
-      const ratio = (clientX / window.innerWidth) * 2 - 1
-      // Mirás a la izquierda → el muro corre a la derecha (simétrico)
+      const ratio = (event.clientX / window.innerWidth) * 2 - 1
       targetWallX.current = clamp(-ratio * range, range)
       startTick()
-    }
-
-    const onMove = (event: MouseEvent) => aimAt(event.clientX)
-    const onTouch = (event: TouchEvent) => {
-      if (event.touches.length !== 1) return
-      aimAt(event.touches[0].clientX)
     }
 
     targetWallX.current = 0
     applyX(0)
     const measureId = window.setTimeout(refreshRange, 80)
     window.addEventListener('mousemove', onMove)
-    window.addEventListener('touchmove', onTouch, { passive: true })
     window.addEventListener('resize', refreshRange)
 
     const images = [...yard.querySelectorAll('img')]
@@ -119,13 +108,13 @@ export function Gallery({ workshop, onNavigate }: Props) {
     return () => {
       window.clearTimeout(measureId)
       window.removeEventListener('mousemove', onMove)
-      window.removeEventListener('touchmove', onTouch)
       window.removeEventListener('resize', refreshRange)
       images.forEach((image) => image.removeEventListener('load', refreshRange))
       if (wallRaf.current != null) window.cancelAnimationFrame(wallRaf.current)
       wallRaf.current = null
+      yard.style.transform = ''
     }
-  }, [mode, rowCount, works.length])
+  }, [mode, isMobile, works.length])
 
   const centerActiveSlide = () => {
     const track = trackRef.current
@@ -232,7 +221,7 @@ export function Gallery({ workshop, onNavigate }: Props) {
       </div>
 
       {mode === 'lines' ? (
-        <div className="lines">
+        <div className={['lines', isMobile ? 'lines--mobile' : ''].filter(Boolean).join(' ')}>
           <div className="lines__intro">
             <p className="lines__kicker">{workshop.kind ?? 'Muestra'}</p>
             <h2 className="lines__title">{workshop.title}</h2>
@@ -241,51 +230,83 @@ export function Gallery({ workshop, onNavigate }: Props) {
             ) : null}
           </div>
 
-          <div className="lines__stage" aria-label="Tendedero de obras">
-            <div ref={yardRef} className="lines__yard">
-              {rows.map((row, rowIndex) => (
-                <div className="lines__row" key={`row-${rowIndex}`}>
-                  <span className="lines__wire" aria-hidden="true" />
-                  <ul className="lines__prints">
-                    {row.map((work, printIndex) => {
-                      const orientation = work.orientation ?? 'landscape'
-                      const tilt = ((rowIndex + printIndex) % 5) - 2
-                      return (
-                        <li key={work.id} className="lines__slot">
-                          <button
-                            type="button"
-                            className={`lines__print lines__print--${orientation}`}
-                            style={{ ['--tilt' as string]: `${tilt * 0.7}deg` }}
-                            onClick={() => openCarousel(work.id)}
-                            aria-label={`${work.student}${work.title ? `, ${work.title}` : ''}`}
-                          >
-                            <span className="lines__pin lines__pin--left" aria-hidden="true" />
-                            <span className="lines__pin lines__pin--right" aria-hidden="true" />
-                            <span className="lines__mat">
-                              <img
-                                src={displayPhoto(work)}
-                                alt=""
-                                className="lines__image"
-                                loading="lazy"
-                                draggable={false}
-                              />
-                            </span>
-                            <span className="lines__caption">
-                              <span className="lines__student">{work.student}</span>
-                              {work.title ? (
-                                <span className="lines__work">{work.title}</span>
-                              ) : null}
-                            </span>
-                          </button>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                </div>
-              ))}
+          {isMobile ? (
+            <ul className="lines__grid" aria-label="Obras de la muestra">
+              {works.map((work, index) => {
+                const orientation = work.orientation ?? 'landscape'
+                return (
+                  <li key={work.id} className="lines__slot">
+                    <button
+                      type="button"
+                      className={`lines__print lines__print--${orientation}`}
+                      onClick={() => openCarousel(work.id)}
+                      aria-label={`${work.student}${work.title ? `, ${work.title}` : ''}`}
+                    >
+                      <span className="lines__mat">
+                        <img
+                          src={thumbPhoto(work)}
+                          alt=""
+                          className="lines__image"
+                          loading={index < 8 ? 'eager' : 'lazy'}
+                          decoding="async"
+                          draggable={false}
+                        />
+                      </span>
+                      <span className="lines__caption">
+                        <span className="lines__student">{work.student}</span>
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          ) : (
+            <div className="lines__stage" aria-label="Tendedero de obras">
+              <div ref={yardRef} className="lines__yard">
+                {rows.map((row, rowIndex) => (
+                  <div className="lines__row" key={`row-${rowIndex}`}>
+                    <span className="lines__wire" aria-hidden="true" />
+                    <ul className="lines__prints">
+                      {row.map((work, printIndex) => {
+                        const orientation = work.orientation ?? 'landscape'
+                        const tilt = ((rowIndex + printIndex) % 5) - 2
+                        return (
+                          <li key={work.id} className="lines__slot">
+                            <button
+                              type="button"
+                              className={`lines__print lines__print--${orientation}`}
+                              style={{ ['--tilt' as string]: `${tilt * 0.7}deg` }}
+                              onClick={() => openCarousel(work.id)}
+                              aria-label={`${work.student}${work.title ? `, ${work.title}` : ''}`}
+                            >
+                              <span className="lines__pin lines__pin--left" aria-hidden="true" />
+                              <span className="lines__pin lines__pin--right" aria-hidden="true" />
+                              <span className="lines__mat">
+                                <img
+                                  src={thumbPhoto(work)}
+                                  alt=""
+                                  className="lines__image"
+                                  loading="lazy"
+                                  decoding="async"
+                                  draggable={false}
+                                />
+                              </span>
+                              <span className="lines__caption">
+                                <span className="lines__student">{work.student}</span>
+                                {work.title ? (
+                                  <span className="lines__work">{work.title}</span>
+                                ) : null}
+                              </span>
+                            </button>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-
+          )}
         </div>
       ) : (
         <div className="carousel" aria-live="polite">

@@ -17,6 +17,23 @@ import soledadCardarelli from '../assets/photos/soledad-cardarelli-14.jpg'
 import yonatanCordoba from '../assets/photos/yonatan-cordoba-15.jpg'
 import yulianaMora from '../assets/photos/yuliana-mora-16.jpg'
 
+import andreaCanoThumb from '../assets/photos/thumbs/andrea-cano-01.jpg'
+import cintiaUrquizaThumb from '../assets/photos/thumbs/cintia-gabriela-urquiza-02.jpg'
+import daianaAndradeThumb from '../assets/photos/thumbs/daiana-andrade-03.jpg'
+import deborahFoncecaThumb from '../assets/photos/thumbs/deborah-fonceca-04.jpg'
+import gabrielaCisareThumb from '../assets/photos/thumbs/gabriela-cisare-05.jpg'
+import gisellaDesantoThumb from '../assets/photos/thumbs/gisella-desanto-06.jpg'
+import glendaPanontThumb from '../assets/photos/thumbs/glenda-panont-07.jpg'
+import lauraHirsfelThumb from '../assets/photos/thumbs/laura-hirsfel-08.jpg'
+import lucilaRamirezThumb from '../assets/photos/thumbs/lucila-ramirez-09.jpg'
+import marcelaAmarilloThumb from '../assets/photos/thumbs/marcela-amarillo-10.jpg'
+import marcelaContrerasThumb from '../assets/photos/thumbs/marcela-contreras-11.jpg'
+import skayOuvinaThumb from '../assets/photos/thumbs/skay-ouvina-12.jpg'
+import soffiaMoralezThumb from '../assets/photos/thumbs/soffia-moralez-13.jpg'
+import soledadCardarelliThumb from '../assets/photos/thumbs/soledad-cardarelli-14.jpg'
+import yonatanCordobaThumb from '../assets/photos/thumbs/yonatan-cordoba-15.jpg'
+import yulianaMoraThumb from '../assets/photos/thumbs/yuliana-mora-16.jpg'
+
 /**
  * Versiones limpias solo para mostrar en el sitio.
  * Las rutas públicas en `work.image` (/photos/final/...) llevan marca de agua.
@@ -40,6 +57,29 @@ const displayById: Record<string, string> = {
   'yuliana-mora-1': yulianaMora,
 }
 
+const thumbById: Record<string, string> = {
+  'andrea-cano-1': andreaCanoThumb,
+  'cintia-gabriela-urquiza-1': cintiaUrquizaThumb,
+  'daiana-andrade-1': daianaAndradeThumb,
+  'deborah-fonceca-1': deborahFoncecaThumb,
+  'gabriela-cisare-1': gabrielaCisareThumb,
+  'gisella-desanto-1': gisellaDesantoThumb,
+  'glenda-panont-1': glendaPanontThumb,
+  'laura-hirsfel-1': lauraHirsfelThumb,
+  'lucila-ramirez-1': lucilaRamirezThumb,
+  'marcela-amarillo-1': marcelaAmarilloThumb,
+  'marcela-contreras-1': marcelaContrerasThumb,
+  'skay-ouvina-1': skayOuvinaThumb,
+  'soffia-moralez-1': soffiaMoralezThumb,
+  'soledad-cardarelli-1': soledadCardarelliThumb,
+  'yonatan-cordoba-1': yonatanCordobaThumb,
+  'yuliana-mora-1': yulianaMoraThumb,
+}
+
 export function displayPhoto(work: Work) {
   return displayById[work.id] ?? work.image
+}
+
+export function thumbPhoto(work: Work) {
+  return thumbById[work.id] ?? displayPhoto(work)
 }
