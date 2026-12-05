@@ -1171,13 +1171,11 @@ img {
   width: 100%;
   margin-top: 0;
   transform: none;
-  filter: none;
+  filter: grayscale(0.12) contrast(0.95) saturate(0.88) brightness(1.01);
 }
 
 .lines--mobile .lines__mat {
-  padding: 0;
-  background: transparent;
-  box-shadow: none;
+  padding: 0.22rem 0.22rem 0.42rem;
 }
 
 .lines--mobile .lines__image {
@@ -1222,6 +1220,16 @@ img {
     --slide-max-w: min(92vw, 36rem);
     --gap-portrait: 0.45rem;
     --gap-landscape: 1.25rem;
+  }
+
+  .carousel__image {
+    box-shadow: none;
+    outline: none;
+  }
+
+  .carousel__slide.is-side:hover .carousel__image,
+  .carousel__slide.is-side:focus-visible .carousel__image {
+    box-shadow: none;
   }
 
   .carousel__arrow {
