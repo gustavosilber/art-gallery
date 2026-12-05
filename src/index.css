@@ -1205,6 +1205,17 @@ img {
   overflow: hidden;
 }
 
+.lines--mobile .lines__work {
+  display: -webkit-box;
+  margin-top: 0.1rem;
+  font-size: 0.52rem;
+  line-height: 1.2;
+  opacity: 0.78;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 @media (max-width: 720px) {
   :root {
     --slide-h: min(62vh, 28rem);

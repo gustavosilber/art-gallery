@@ -266,6 +266,9 @@ export function Gallery({ workshop, onNavigate }: Props) {
                       </span>
                       <span className="lines__caption">
                         <span className="lines__student">{work.student}</span>
+                        {work.title ? (
+                          <span className="lines__work">{work.title}</span>
+                        ) : null}
                       </span>
                     </button>
                   </li>
