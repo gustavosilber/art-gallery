@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import type { Workshop } from '../content/types'
 import { lineRows, sortedWorks } from '../content/walk'
 import { useGalleryNav } from '../hooks/useGalleryNav'
-import { downloadWatermarkedPhoto } from '../lib/watermarkDownload'
 
 type Mode = 'lines' | 'carousel'
 
@@ -20,7 +19,6 @@ export function Gallery({ workshop, onExit }: Props) {
   const [uiVisible, setUiVisible] = useState(true)
   const [zooming, setZooming] = useState(false)
   const [trackX, setTrackX] = useState(0)
-  const [downloading, setDownloading] = useState(false)
 
   const trackRef = useRef<HTMLDivElement>(null)
   const yardRef = useRef<HTMLDivElement>(null)
@@ -169,30 +167,6 @@ export function Gallery({ workshop, onExit }: Props) {
     setUiVisible(true)
   }
 
-  const blockImageSave = (event: { preventDefault: () => void }) => {
-    event.preventDefault()
-    setUiVisible(true)
-  }
-
-  const downloadCurrent = async () => {
-    if (!current || downloading) return
-    setDownloading(true)
-    setUiVisible(true)
-    try {
-      await downloadWatermarkedPhoto({
-        imageUrl: current.image,
-        author: current.student,
-        title: current.title,
-        exhibition: workshop.title,
-        year: workshop.year,
-      })
-    } catch {
-      window.alert('No se pudo descargar la foto. Probá de nuevo.')
-    } finally {
-      setDownloading(false)
-    }
-  }
-
   useGalleryNav({
     enabled: mode === 'carousel',
     onPrev: goPrev,
@@ -262,7 +236,6 @@ export function Gallery({ workshop, onExit }: Props) {
                                 className="lines__image"
                                 loading="lazy"
                                 draggable={false}
-                                onContextMenu={blockImageSave}
                               />
                             </span>
                             <span className="lines__caption">
@@ -335,7 +308,6 @@ export function Gallery({ workshop, onExit }: Props) {
                     alt={label}
                     className="carousel__image"
                     draggable={false}
-                    onContextMenu={blockImageSave}
                   />
                 </figure>
               )
@@ -371,19 +343,9 @@ export function Gallery({ workshop, onExit }: Props) {
                   <p className="gallery__work-title">{current.title}</p>
                 ) : null}
               </div>
-              <div className="gallery__footer-actions">
-                <button
-                  type="button"
-                  className="ghost gallery__download"
-                  onClick={downloadCurrent}
-                  disabled={downloading}
-                >
-                  {downloading ? 'Preparando…' : 'Descargar'}
-                </button>
-                <p className="gallery__progress">
-                  {workIndex + 1} / {works.length}
-                </p>
-              </div>
+              <p className="gallery__progress">
+                {workIndex + 1} / {works.length}
+              </p>
             </footer>
           ) : null}
         </div>
