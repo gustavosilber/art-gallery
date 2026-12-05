@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { displayPhoto } from '../content/displayPhotos'
 import type { Workshop } from '../content/types'
 import { lineRows, sortedWorks } from '../content/walk'
 import { useGalleryNav } from '../hooks/useGalleryNav'
@@ -231,7 +232,7 @@ export function Gallery({ workshop, onExit }: Props) {
                             <span className="lines__pin lines__pin--right" aria-hidden="true" />
                             <span className="lines__mat">
                               <img
-                                src={work.image}
+                                src={displayPhoto(work)}
                                 alt=""
                                 className="lines__image"
                                 loading="lazy"
@@ -304,7 +305,7 @@ export function Gallery({ workshop, onExit }: Props) {
                     : {})}
                 >
                   <img
-                    src={work.image}
+                    src={displayPhoto(work)}
                     alt={label}
                     className="carousel__image"
                     draggable={false}

@@ -3,8 +3,8 @@ import type { Work, Workshop } from './types'
 /**
  * Única fuente de contenido del sitio.
  * 1. Editá este archivo
- * 2. Tirás las fotos en /public/photos/final/
- * 3. Listo
+ * 2. Las rutas `image` en /public/photos/final/ son la versión pública (con marca de agua)
+ * 3. Las copias limpias para pantalla viven en src/assets/photos + displayPhotos.ts
  */
 const works: Work[] = [
   {
