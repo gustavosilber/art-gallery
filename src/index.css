@@ -503,7 +503,7 @@ img {
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 0.75rem;
   padding:
-    clamp(4rem, 8vh, 5.25rem)
+    clamp(5.5rem, 10vh, 6.75rem)
     0
     1rem;
   overflow: hidden;
