@@ -1171,17 +1171,20 @@ img {
   width: 100%;
   margin-top: 0;
   transform: none;
-  filter: grayscale(0.12) contrast(0.95) saturate(0.88) brightness(1.01);
+  filter: none;
 }
 
 .lines--mobile .lines__mat {
-  padding: 0.22rem 0.22rem 0.42rem;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .lines--mobile .lines__image {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+  display: block;
 }
 
 .lines--mobile .lines__caption {

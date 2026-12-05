@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { displayPhoto, thumbPhoto } from '../content/displayPhotos'
-import type { Workshop } from '../content/types'
+import type { Work, Workshop } from '../content/types'
+import { thumbPhoto } from '../content/thumbPhotos'
 import { lineRows, sortedWorks } from '../content/walk'
 import { useGalleryNav } from '../hooks/useGalleryNav'
 import { SiteNav, type SiteSection } from './SiteNav'
@@ -24,6 +24,7 @@ export function Gallery({ workshop, onNavigate }: Props) {
   const [uiVisible, setUiVisible] = useState(true)
   const [zooming, setZooming] = useState(false)
   const [trackX, setTrackX] = useState(0)
+  const [fullPhoto, setFullPhoto] = useState<((work: Work) => string) | null>(null)
 
   useEffect(() => {
     const media = window.matchMedia('(max-width: 720px)')
@@ -32,6 +33,17 @@ export function Gallery({ workshop, onNavigate }: Props) {
     media.addEventListener('change', sync)
     return () => media.removeEventListener('change', sync)
   }, [])
+
+  useEffect(() => {
+    if (mode !== 'carousel' || fullPhoto) return
+    let cancelled = false
+    void import('../content/displayPhotos').then((mod) => {
+      if (!cancelled) setFullPhoto(() => mod.displayPhoto)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [mode, fullPhoto])
 
   const trackRef = useRef<HTMLDivElement>(null)
   const yardRef = useRef<HTMLDivElement>(null)
@@ -317,10 +329,13 @@ export function Gallery({ workshop, onNavigate }: Props) {
           >
             {works.map((work, index) => {
               const active = index === workIndex
+              const nearby = Math.abs(index - workIndex) <= 1
               const orientation = work.orientation ?? 'landscape'
               const label = work.title
                 ? `${work.title}, ${work.student}`
                 : work.student
+              const src =
+                nearby && fullPhoto ? fullPhoto(work) : thumbPhoto(work)
               return (
                 <figure
                   key={work.id}
@@ -352,9 +367,11 @@ export function Gallery({ workshop, onNavigate }: Props) {
                     : {})}
                 >
                   <img
-                    src={displayPhoto(work)}
+                    src={src}
                     alt={label}
                     className="carousel__image"
+                    loading={nearby ? 'eager' : 'lazy'}
+                    decoding="async"
                     draggable={false}
                   />
                 </figure>
